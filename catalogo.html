@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | Pastelería Don Monchito</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/x-icon" href="imagenes/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="imagenes/favicon-32x32.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-2.css">
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand" aria-label="Pastelería Don Monchito">
+        <img src="imagenes/apple-touch-icon.png" alt="Logo Don Monchito" class="brand-logo">
+        <span class="brand-text">Pastelería Don Monchito</span>
+      </a>
+      <nav class="nav-links">
+        <a href="catalogo.html" class="active">Catálogo</a>
+        <a href="index.html#como-funciona">¿Cómo Funciona?</a>
+        <a href="index.html#abono">Abono del 40%</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <div class="nav-buttons">
+        <a href="index.html" class="btn btn-outline">Inicio</a>
+        <a href="pagos.html" class="btn btn-primary">Ir a Pagos</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BARRA TASA BCV -->
+  <section class="bcv-bar">
+    <div class="bcv-content">
+      <span class="bcv-label">Tasa BCV oficial:</span>
+      <strong id="bcvRateDisplay">Cargando...</strong>
+      <span class="bcv-date" id="bcvDateDisplay"></span>
+      <button type="button" class="btn-refresh" id="refreshBcvBtn" title="Actualizar tasa">↻</button>
+    </div>
+  </section>
+
+  <!-- SECCIÓN CATÁLOGO -->
+  <section class="section catalog-section" id="catalogo">
+    <h2 class="section-title">Nuestro Catálogo</h2>
+    <p class="section-subtitle">Elige tu producto, el peso o cantidad, y asegura tu pedido con el 40% de abono. Precios en Bs. incluyen IVA 16%.</p>
+
+    <!-- Filtros -->
+    <div class="catalog-tabs" role="tablist">
+      <button class="tab-btn active" data-category="all">Todos</button>
+      <button class="tab-btn" data-category="tortas">Tortas (por peso)</button>
+      <button class="tab-btn" data-category="donas">Donas</button>
+      <button class="tab-btn" data-category="panes">Panes</button>
+      <button class="tab-btn" data-category="personalizados">Personalizados</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid-3 catalog-grid" id="catalogGrid">
+
+      <!-- TORTA 1 ($45/kg) -->
+      <article class="card product-card" data-category="tortas" data-tipo="peso" data-name="Torta de Chocolate" data-price-kg="45.00">
+        <div>
+          <span class="tag-mini">Más Pedida</span>
+          <h3>Torta de Chocolate</h3>
+          <p>Bizcocho de cacao húmedo con relleno de ganache artesanal y cubierta de crema.</p>
+
+          <div class="weight-selector">
+            <button type="button" class="weight-btn active" data-grams="1000">1 kg</button>
+            <button type="button" class="weight-btn" data-grams="500">500g</button>
+            <button type="button" class="weight-btn" data-grams="250">250g</button>
+            <input type="number" class="custom-grams" min="100" max="10000" step="50" value="1000" aria-label="Gramos">
+            <span class="grams-unit">g</span>
+          </div>
+
+          <div class="product-details">
+            <div class="price-row"><span>Precio (IVA inc.):</span> <strong class="price-usd">$45.00</strong></div>
+            <div class="price-row bs-row"><span>En Bolívares:</span> <strong class="price-bs">Bs. 0,00</strong></div>
+            <div class="deposit-row"><span>Abono 40%:</span> <strong class="deposit-usd">$18.00</strong></div>
+            <div class="price-row bs-row"><span>Abono en Bs.:</span> <strong class="deposit-bs">Bs. 0,00</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full btn-select-product" data-category="tortas">Seleccionar</button>
+      </article>
+
+      <!-- TORTA 2 ($55/kg) -->
+      <article class="card product-card" data-category="tortas" data-tipo="peso" data-name="Torta Clásica" data-price-kg="55.00">
+        <div>
+          <span class="tag-mini">Especialidad</span>
+          <h3>Torta Clásica</h3>
+          <p>Suave bizcocho relleno con crema pastelera y frutos rojos.</p>
+
+          <div class="weight-selector">
+            <button type="button" class="weight-btn active" data-grams="1000">1 kg</button>
+            <button type="button" class="weight-btn" data-grams="500">500g</button>
+            <button type="button" class="weight-btn" data-grams="250">250g</button>
+            <input type="number" class="custom-grams" min="100" max="10000" step="50" value="1000" aria-label="Gramos">
+            <span class="grams-unit">g</span>
+          </div>
+
+          <div class="product-details">
+            <div class="price-row"><span>Precio (IVA inc.):</span> <strong class="price-usd">$55.00</strong></div>
+            <div class="price-row bs-row"><span>En Bolívares:</span> <strong class="price-bs">Bs. 0,00</strong></div>
+            <div class="deposit-row"><span>Abono 40%:</span> <strong class="deposit-usd">$22.00</strong></div>
+            <div class="price-row bs-row"><span>Abono en Bs.:</span> <strong class="deposit-bs">Bs. 0,00</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full btn-select-product" data-category="tortas">Seleccionar</button>
+      </article>
+
+      <!-- TORTA 3 ($40/kg) -->
+      <article class="card product-card" data-category="tortas" data-tipo="peso" data-name="Torta Tres Leches" data-price-kg="40.00">
+        <div>
+          <span class="tag-mini">Tres Leches</span>
+          <h3>Torta Tres Leches</h3>
+          <p>Ponqué de vainilla con mermelada artesanal de parchita y merengue tostado.</p>
+
+          <div class="weight-selector">
+            <button type="button" class="weight-btn active" data-grams="1000">1 kg</button>
+            <button type="button" class="weight-btn" data-grams="500">500g</button>
+            <button type="button" class="weight-btn" data-grams="250">250g</button>
+            <input type="number" class="custom-grams" min="100" max="10000" step="50" value="1000" aria-label="Gramos">
+            <span class="grams-unit">g</span>
+          </div>
+
+          <div class="product-details">
+            <div class="price-row"><span>Precio (IVA inc.):</span> <strong class="price-usd">$40.00</strong></div>
+            <div class="price-row bs-row"><span>En Bolívares:</span> <strong class="price-bs">Bs. 0,00</strong></div>
+            <div class="deposit-row"><span>Abono 40%:</span> <strong class="deposit-usd">$16.00</strong></div>
+            <div class="price-row bs-row"><span>Abono en Bs.:</span> <strong class="deposit-bs">Bs. 0,00</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full btn-select-product" data-category="tortas">Seleccionar</button>
+      </article>
+
+      <!-- PERSONALIZADA ($60/kg base) -->
+      <article class="card product-card" data-category="personalizados" data-tipo="peso" data-name="Torta Personalizada" data-price-kg="60.00">
+        <div>
+          <span class="tag-mini">A tu Medida</span>
+          <h3>Torta Personalizada</h3>
+          <p>Diseño, sabores y decoración a tu gusto. Precio base por kilo.</p>
+
+          <div class="weight-selector">
+            <button type="button" class="weight-btn active" data-grams="1000">1 kg</button>
+            <button type="button" class="weight-btn" data-grams="500">500g</button>
+            <button type="button" class="weight-btn" data-grams="250">250g</button>
+            <input type="number" class="custom-grams" min="100" max="10000" step="50" value="1000" aria-label="Gramos">
+            <span class="grams-unit">g</span>
+          </div>
+
+          <div class="product-details">
+            <div class="price-row"><span>Precio (IVA inc.):</span> <strong class="price-usd">$60.00</strong></div>
+            <div class="price-row bs-row"><span>En Bolívares:</span> <strong class="price-bs">Bs. 0,00</strong></div>
+            <div class="deposit-row"><span>Abono 40%:</span> <strong class="deposit-usd">$24.00</strong></div>
+            <div class="price-row bs-row"><span>Abono en Bs.:</span> <strong class="deposit-bs">Bs. 0,00</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full btn-select-product" data-category="personalizados">Seleccionar</button>
+      </article>
+
+      <!-- DONAS 1 -->
+      <article class="card product-card" data-category="donas" data-tipo="unidad" data-name="Donas Glaseadas (6 uds)" data-price="7.00">
+        <div>
+          <span class="tag-mini">Recién Horneadas</span>
+          <h3>Donas Glaseadas (6 uds)</h3>
+          <p>Media docena de donas esponjosas con glaseado artesanal de azúcar.</p>
+          <div class="product-details">
+            <div class="price-row"><span>Precio (IVA inc.):</span> <strong class="price-usd">$7.00</strong></div>
+            <div class="price-row bs-row"><span>En Bolívares:</span> <strong class="price-bs">Bs. 0,00</strong></div>
+            <div class="deposit-row"><span>Abono 40%:</span> <strong class="deposit-usd">$2.80</strong></div>
+            <div class="price-row bs-row"><span>Abono en Bs.:</span> <strong class="deposit-bs">Bs. 0,00</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full btn-select-product" data-category="donas">Seleccionar</button>
+      </article>
+
+      <!-- DONAS 2 -->
+      <article class="card product-card" data-category="donas" data-tipo="unidad" data-name="Donas Rellenas (6 uds)" data-price="9.00">
+        <div>
+          <span class="tag-mini">Rellenas</span>
+          <h3>Donas Rellenas (6 uds)</h3>
+          <p>Media docena de donas rellenas de crema pastelera, chocolate o arequipe.</p>
+          <div class="product-details">
+            <div class="price-row"><span>Precio (IVA inc.):</span> <strong class="price-usd">$9.00</strong></div>
+            <div class="price-row bs-row"><span>En Bolívares:</span> <strong class="price-bs">Bs. 0,00</strong></div>
+            <div class="deposit-row"><span>Abono 40%:</span> <strong class="deposit-usd">$3.60</strong></div>
+            <div class="price-row bs-row"><span>Abono en Bs.:</span> <strong class="deposit-bs">Bs. 0,00</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full btn-select-product" data-category="donas">Seleccionar</button>
+      </article>
+
+      <!-- PAN 1 -->
+      <article class="card product-card" data-category="panes" data-tipo="unidad" data-name="Pan de Jamón" data-price="18.00">
+        <div>
+          <span class="tag-mini">Artesanal</span>
+          <h3>Pan de Jamón</h3>
+          <p>Pan dulce horneado con jamón ahumado, tocineta y aceitunas.</p>
+          <div class="product-details">
+            <div class="price-row"><span>Precio (IVA inc.):</span> <strong class="price-usd">$18.00</strong></div>
+            <div class="price-row bs-row"><span>En Bolívares:</span> <strong class="price-bs">Bs. 0,00</strong></div>
+            <div class="deposit-row"><span>Abono 40%:</span> <strong class="deposit-usd">$7.20</strong></div>
+            <div class="price-row bs-row"><span>Abono en Bs.:</span> <strong class="deposit-bs">Bs. 0,00</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full btn-select-product" data-category="panes">Seleccionar</button>
+      </article>
+
+      <!-- PAN 2 -->
+      <article class="card product-card" data-category="panes" data-tipo="unidad" data-name="Pan Dulce" data-price="10.00">
+        <div>
+          <span class="tag-mini">Clásico</span>
+          <h3>Pan Dulce</h3>
+          <p>Pan esponjoso con toque de vainilla y azúcar, ideal para compartir.</p>
+          <div class="product-details">
+            <div class="price-row"><span>Precio (IVA inc.):</span> <strong class="price-usd">$10.00</strong></div>
+            <div class="price-row bs-row"><span>En Bolívares:</span> <strong class="price-bs">Bs. 0,00</strong></div>
+            <div class="deposit-row"><span>Abono 40%:</span> <strong class="deposit-usd">$4.00</strong></div>
+            <div class="price-row bs-row"><span>Abono en Bs.:</span> <strong class="deposit-bs">Bs. 0,00</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full btn-select-product" data-category="panes">Seleccionar</button>
+      </article>
+
+      <!-- PAN 3 -->
+      <article class="card product-card" data-category="panes" data-tipo="unidad" data-name="Cesta de Panes" data-price="15.00">
+        <div>
+          <span class="tag-mini">Para Compartir</span>
+          <h3>Cesta de Panes</h3>
+          <p>Surtido de panes artesanales recién horneados para la mesa familiar.</p>
+          <div class="product-details">
+            <div class="price-row"><span>Precio (IVA inc.):</span> <strong class="price-usd">$15.00</strong></div>
+            <div class="price-row bs-row"><span>En Bolívares:</span> <strong class="price-bs">Bs. 0,00</strong></div>
+            <div class="deposit-row"><span>Abono 40%:</span> <strong class="deposit-usd">$6.00</strong></div>
+            <div class="price-row bs-row"><span>Abono en Bs.:</span> <strong class="deposit-bs">Bs. 0,00</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full btn-select-product" data-category="panes">Seleccionar</button>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="orderModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
+
+      <h3 class="modal-title">Confirmar Pedido</h3>
+      <p class="modal-subtitle" id="modalProductName">—</p>
+
+      <form id="orderForm" class="order-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="orderDate">Fecha de entrega *</label>
+            <input type="date" id="orderDate" required>
+          </div>
+          <div class="form-group">
+            <label for="orderQty">Cantidad *</label>
+            <input type="number" id="orderQty" min="1" value="1" required>
+          </div>
+        </div>
+
+        <!-- Selector de peso dentro del modal (solo tortas) -->
+        <div class="form-group hidden" id="modalWeightGroup">
+          <label>Peso de la torta</label>
+          <div class="weight-selector">
+            <button type="button" class="weight-btn active" data-grams="1000">1 kg</button>
+            <button type="button" class="weight-btn" data-grams="500">500g</button>
+            <button type="button" class="weight-btn" data-grams="250">250g</button>
+            <input type="number" id="modalCustomGrams" class="custom-grams" min="100" max="10000" step="50" value="1000">
+            <span class="grams-unit">g</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="orderName">Nombre y apellido *</label>
+          <input type="text" id="orderName" placeholder="Ej: María Pérez" required>
+        </div>
+
+        <div class="form-group">
+          <label for="orderPhone">Teléfono / WhatsApp *</label>
+          <input type="tel" id="orderPhone" placeholder="Ej: 0412-1234567" required>
+        </div>
+
+        <div class="form-group">
+          <label for="orderNotes">Notas (dedicatoria, detalles, etc.)</label>
+          <textarea id="orderNotes" rows="2" placeholder="Opcional"></textarea>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>Producto</span>
+            <strong id="sumProduct">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Total USD (IVA inc.)</span>
+            <strong id="sumTotal">$0.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Total Bs. (IVA inc.)</span>
+            <strong id="sumTotalBs">Bs. 0,00</strong>
+          </div>
+          <div class="summary-row deposit">
+            <span>Abono 40% USD</span>
+            <strong id="sumDeposit">$0.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Abono 40% Bs.</span>
+            <strong id="sumDepositBs">Bs. 0,00</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Continuar al Pago (Abono 40%) →
+        </button>
+        <p class="form-note">Serás redirigido a pagos para completar tus datos, subir comprobante y generar tu factura.</p>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 Pastelería Don Monchito. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="scripts-2.js"></script>
+</body>
+</html>

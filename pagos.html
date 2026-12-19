@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagos | Pastelería Don Monchito</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/x-icon" href="imagenes/favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-pagos.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="imagenes/apple-touch-icon.png" alt="Logo Don Monchito" class="brand-logo">
+        <span class="brand-text">Pastelería Don Monchito</span>
+      </a>
+      <nav class="nav-links">
+        <a href="catalogo.html">Catálogo</a>
+        <a href="index.html#como-funciona">¿Cómo Funciona?</a>
+        <a href="index.html#abono">Abono del 40%</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <div class="nav-buttons">
+        <a href="catalogo.html" class="btn btn-outline">← Volver al Catálogo</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- TASA BCV -->
+  <section class="bcv-bar">
+    <div class="bcv-content">
+      <span class="bcv-label">Tasa BCV oficial:</span>
+      <strong id="bcvRateDisplay">Cargando...</strong>
+      <span class="bcv-date" id="bcvDateDisplay"></span>
+      <button type="button" class="btn-refresh" id="refreshBcvBtn">↻</button>
+    </div>
+  </section>
+
+  <main class="pagos-main">
+    <div class="pagos-header">
+      <span class="badge-step">Paso Final · Abono 40%</span>
+      <h2 class="section-title">Confirmar Pago</h2>
+      <p class="section-subtitle">Revisa tu pedido, verifica el desglose de IVA en Bolívares, reporta tu pago y genera tu factura.</p>
+    </div>
+
+    <div class="pagos-layout">
+
+      <!-- IZQUIERDA -->
+      <div class="pagos-col-left">
+        <div class="card pagos-card">
+          <h3>1. Resumen y Calculadora (IVA 16% incluido)</h3>
+          <div id="orderSummaryItems" class="checkout-items-list"></div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>Subtotal / Base Imponible (USD)</span>
+              <strong id="orderBaseUSD">$0.00</strong>
+            </div>
+            <div class="summary-row">
+              <span>IVA (16%) incluido (USD)</span>
+              <strong id="orderIvaUSD">$0.00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Total del Pedido (USD)</span>
+              <strong id="orderTotal">$0.00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Base Imponible (Bs.)</span>
+              <strong id="orderBaseBs">Bs. 0,00</strong>
+            </div>
+            <div class="summary-row">
+              <span>IVA 16% (Bs.)</span>
+              <strong id="orderIvaBs">Bs. 0,00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Total en Bolívares (Bs.)</span>
+              <strong id="orderTotalBs">Bs. 0,00</strong>
+            </div>
+            <div class="summary-row deposit">
+              <span>Abono 40% USD</span>
+              <strong id="orderDeposit">$0.00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Abono 40% en Bs.</span>
+              <strong id="orderDepositBs">Bs. 0,00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Saldo 60% USD</span>
+              <strong id="orderBalance">$0.00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Saldo 60% en Bs.</span>
+              <strong id="orderBalanceBs">Bs. 0,00</strong>
+            </div>
+          </div>
+
+          <div class="payment-amount-box">
+            <span>Abono 40% a pagar hoy:</span>
+            <div style="text-align:right;">
+              <strong id="paymentAmountDisplay">$0.00</strong>
+              <div id="paymentAmountBsDisplay" style="font-size:13px; color:#ffc400; font-family:monospace;">Bs. 0,00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card pagos-card">
+          <h3>2. Datos de Entrega</h3>
+          <form id="orderForm" class="order-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="orderDate">Fecha de entrega *</label>
+                <input type="date" id="orderDate" required>
+              </div>
+              <div class="form-group">
+                <label for="orderTime">Hora aproximada *</label>
+                <input type="time" id="orderTime" value="14:00" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="orderName">Nombre y apellido *</label>
+                <input type="text" id="orderName" placeholder="Ej: María Pérez" required>
+              </div>
+              <div class="form-group">
+                <label for="orderCedula">Cédula / RIF *</label>
+                <input type="text" id="orderCedula" placeholder="V-12345678" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="orderPhone">Teléfono / WhatsApp *</label>
+                <input type="tel" id="orderPhone" placeholder="Ej: 0412-1234567" required>
+              </div>
+              <div class="form-group">
+                <label for="orderType">Tipo de entrega</label>
+                <select id="orderType">
+                  <option value="Retiro en tienda">Retiro en tienda</option>
+                  <option value="Delivery">Delivery (coordinar costo)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="orderNotes">Notas / Dedicatoria / Detalles</label>
+              <textarea id="orderNotes" rows="2" placeholder="Ej: Dedicatoria 'Feliz Cumpleaños', sin nueces, etc."></textarea>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- DERECHA -->
+      <div class="pagos-col-right">
+
+        <div class="card pagos-card">
+          <h3>3. Método de Pago</h3>
+          <div class="metodos-tabs">
+            <button type="button" class="tab-btn active" data-metodo="pagomovil">Pago Móvil</button>
+            <button type="button" class="tab-btn" data-metodo="transferencia">Transferencia</button>
+            <button type="button" class="tab-btn" data-metodo="zelle">Zelle</button>
+            <button type="button" class="tab-btn" data-metodo="binance">Binance</button>
+          </div>
+
+          <div class="metodo-content active" id="pagomovil">
+            <h4>Pago Móvil <span class="badge badge-bs">Bolívares</span></h4>
+            <div class="dato-pago"><span>Banco:</span> <strong>Banco de Venezuela (0102)</strong> <button type="button" class="btn-copy" data-copy="Banco de Venezuela 0102">📋</button></div>
+            <div class="dato-pago"><span>Teléfono:</span> <strong>0416-0709188</strong> <button type="button" class="btn-copy" data-copy="04121234567">📋</button></div>
+            <div class="dato-pago"><span>RIF / Cédula:</span> <strong><V-30834795></V-30834795></strong> <button type="button" class="btn-copy" data-copy="V-12345678">📋</button></div>
+            <div class="dato-pago"><span>Titular:</span> <strong>Ramón Alirio Huiza</strong></div>
+            <p class="nota">💡 Monto a abonar en Bs.: <strong id="pmAmountBs">Bs. 0,00</strong> (tasa BCV del día).</p>
+          </div>
+
+          <div class="metodo-content" id="transferencia">
+            <h4>Transferencia Bancaria <span class="badge badge-bs">Bolívares</span></h4>
+            <div class="dato-pago"><span>Banco:</span> <strong>Venezuela (0102)</strong></div>
+            <div class="dato-pago"><span>N° de Cuenta:</span> <strong>0102-0000-0000-0000-0000</strong> <button type="button" class="btn-copy" data-copy="01050000000000000000">📋</button></div>
+            <div class="dato-pago"><span>Tipo:</span> <strong>Cuenta Corriente</strong></div>
+            <div class="dato-pago"><span>RIF:</span> <strong>V-30834795</strong> <button type="button" class="btn-copy" data-copy="J-12345678-9">📋</button></div>
+            <div class="dato-pago"><span>Titular:</span> <strong>Ramón Alirio Huiza</strong></div>
+          </div>
+
+          <div class="metodo-content" id="zelle">
+            <h4>Zelle <span class="badge badge-usd">Dólares</span></h4>
+            <div class="dato-pago"><span>Correo:</span> <strong>pagos@donmonchito.com</strong> <button type="button" class="btn-copy" data-copy="pagos@donmonchito.com">📋</button></div>
+            <div class="dato-pago"><span>Titular:</span> <strong>Pastelería Don Monchito LLC</strong></div>
+            <p class="nota">⚠️ Coloca tu nombre en la descripción del Zelle.</p>
+          </div>
+
+          <div class="metodo-content" id="binance">
+            <h4>Binance Pay (USDT) <span class="badge badge-usd">Cripto</span></h4>
+            <div class="dato-pago"><span>Binance ID:</span> <strong>123456789</strong> <button type="button" class="btn-copy" data-copy="123456789">📋</button></div>
+            <div class="dato-pago"><span>Correo:</span> <strong>binance@donmonchito.com</strong> <button type="button" class="btn-copy" data-copy="binance@donmonchito.com">📋</button></div>
+            <div class="dato-pago"><span>Red:</span> <strong>USDT - TRC20</strong></div>
+          </div>
+        </div>
+
+        <div class="card pagos-card">
+          <h3>4. Reporta tu Pago</h3>
+          <form id="formPago" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="metodoUsado">Método utilizado *</label>
+                <select id="metodoUsado" required>
+                  <option value="">Selecciona...</option>
+                  <option value="Pago Móvil">Pago Móvil</option>
+                  <option value="Transferencia">Transferencia</option>
+                  <option value="Zelle">Zelle</option>
+                  <option value="Binance">Binance</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="referencia">N° de Referencia *</label>
+                <input type="text" id="referencia" placeholder="Últimos dígitos" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Captura / Comprobante de pago *</label>
+              <div class="dropzone" id="dropzone">
+                <input type="file" id="fileInput" accept="image/*,.pdf" hidden>
+                <div class="dropzone-content" id="dropzoneContent">
+                  <span class="dz-icon">🖼️</span>
+                  <p>Arrastra tu captura aquí o <span class="dz-link">haz clic para seleccionar</span></p>
+                  <small>Formatos: JPG, PNG, PDF (máx 5MB)</small>
+                </div>
+                <div class="preview-container" id="previewContainer"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-large">
+              ✅ Confirmar pago y generar factura
+            </button>
+            <p class="form-note">
+              Se descargará tu factura en PDF, se registrará el pedido en Google Sheets y se abrirá WhatsApp.
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Pastelería Don Monchito. Todos los derechos reservados.</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="pagos.js"></script>
+</body>
+</html>
