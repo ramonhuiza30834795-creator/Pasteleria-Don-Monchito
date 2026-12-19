@@ -65,8 +65,11 @@
 
       <!-- TORTA 1 ($45/kg) -->
       <article class="card product-card" data-category="tortas" data-tipo="peso" data-name="Torta de Chocolate" data-price-kg="45.00">
-        <div>
+        <div class="product-img-wrap">
           <span class="tag-mini">Más Pedida</span>
+          <img src="imagenes/torta-chocolate.jpg" alt="Torta de Chocolate" loading="lazy" onerror="this.remove()">
+        </div>
+        <div>
           <h3>Torta de Chocolate</h3>
           <p>Bizcocho de cacao húmedo con relleno de ganache artesanal y cubierta de crema.</p>
 
@@ -90,8 +93,11 @@
 
       <!-- TORTA 2 ($55/kg) -->
       <article class="card product-card" data-category="tortas" data-tipo="peso" data-name="Torta Clásica" data-price-kg="55.00">
-        <div>
+        <div class="product-img-wrap">
           <span class="tag-mini">Especialidad</span>
+          <img src="imagenes/torta-clasica.jpg" alt="Torta Clásica" loading="lazy" onerror="this.remove()">
+        </div>
+        <div>
           <h3>Torta Clásica</h3>
           <p>Suave bizcocho relleno con crema pastelera y frutos rojos.</p>
 
@@ -115,8 +121,11 @@
 
       <!-- TORTA 3 ($40/kg) -->
       <article class="card product-card" data-category="tortas" data-tipo="peso" data-name="Torta Tres Leches" data-price-kg="40.00">
-        <div>
+        <div class="product-img-wrap">
           <span class="tag-mini">Tres Leches</span>
+          <img src="imagenes/tres-leches.jpg" alt="Torta Tres Leches" loading="lazy" onerror="this.remove()">
+        </div>
+        <div>
           <h3>Torta Tres Leches</h3>
           <p>Ponqué de vainilla con mermelada artesanal de parchita y merengue tostado.</p>
 
@@ -140,8 +149,11 @@
 
       <!-- PERSONALIZADA ($60/kg base) -->
       <article class="card product-card" data-category="personalizados" data-tipo="peso" data-name="Torta Personalizada" data-price-kg="60.00">
-        <div>
+        <div class="product-img-wrap">
           <span class="tag-mini">A tu Medida</span>
+          <img src="imagenes/torta-personalizada.jpg" alt="Torta Personalizada" loading="lazy" onerror="this.remove()">
+        </div>
+        <div>
           <h3>Torta Personalizada</h3>
           <p>Diseño, sabores y decoración a tu gusto. Precio base por kilo.</p>
 
@@ -165,8 +177,11 @@
 
       <!-- DONAS 1 -->
       <article class="card product-card" data-category="donas" data-tipo="unidad" data-name="Donas Glaseadas (6 uds)" data-price="7.00">
-        <div>
+        <div class="product-img-wrap">
           <span class="tag-mini">Recién Horneadas</span>
+          <img src="imagenes/donas-glaseadas.jpg" alt="Donas Glaseadas" loading="lazy" onerror="this.remove()">
+        </div>
+        <div>
           <h3>Donas Glaseadas (6 uds)</h3>
           <p>Media docena de donas esponjosas con glaseado artesanal de azúcar.</p>
           <div class="product-details">
@@ -181,8 +196,11 @@
 
       <!-- DONAS 2 -->
       <article class="card product-card" data-category="donas" data-tipo="unidad" data-name="Donas Rellenas (6 uds)" data-price="9.00">
-        <div>
+        <div class="product-img-wrap">
           <span class="tag-mini">Rellenas</span>
+          <img src="imagenes/donas-rellenas.jpg" alt="Donas Rellenas" loading="lazy" onerror="this.remove()">
+        </div>
+        <div>
           <h3>Donas Rellenas (6 uds)</h3>
           <p>Media docena de donas rellenas de crema pastelera, chocolate o arequipe.</p>
           <div class="product-details">
@@ -197,8 +215,11 @@
 
       <!-- PAN 1 -->
       <article class="card product-card" data-category="panes" data-tipo="unidad" data-name="Pan de Jamón" data-price="18.00">
-        <div>
+        <div class="product-img-wrap">
           <span class="tag-mini">Artesanal</span>
+          <img src="imagenes/pan-de-jamon.webp" alt="Pan de Jamón" loading="lazy" onerror="this.remove()">
+        </div>
+        <div>
           <h3>Pan de Jamón</h3>
           <p>Pan dulce horneado con jamón ahumado, tocineta y aceitunas.</p>
           <div class="product-details">
@@ -213,8 +234,11 @@
 
       <!-- PAN 2 -->
       <article class="card product-card" data-category="panes" data-tipo="unidad" data-name="Pan Dulce" data-price="10.00">
-        <div>
+        <div class="product-img-wrap">
           <span class="tag-mini">Clásico</span>
+          <img src="imagenes/pan-dulce.jpg" alt="Pan Dulce" loading="lazy" onerror="this.remove()">
+        </div>
+        <div>
           <h3>Pan Dulce</h3>
           <p>Pan esponjoso con toque de vainilla y azúcar, ideal para compartir.</p>
           <div class="product-details">
@@ -229,8 +253,11 @@
 
       <!-- PAN 3 -->
       <article class="card product-card" data-category="panes" data-tipo="unidad" data-name="Cesta de Panes" data-price="15.00">
-        <div>
+        <div class="product-img-wrap">
           <span class="tag-mini">Para Compartir</span>
+          <img src="imagenes/cesta-panes.jpg" alt="Cesta de Panes" loading="lazy" onerror="this.remove()">
+        </div>
+        <div>
           <h3>Cesta de Panes</h3>
           <p>Surtido de panes artesanales recién horneados para la mesa familiar.</p>
           <div class="product-details">
@@ -266,7 +293,6 @@
           </div>
         </div>
 
-        <!-- Selector de peso dentro del modal (solo tortas) -->
         <div class="form-group hidden" id="modalWeightGroup">
           <label>Peso de la torta</label>
           <div class="weight-selector">
