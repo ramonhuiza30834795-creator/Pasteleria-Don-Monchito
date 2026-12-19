@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ramonhuiza30834795-creador.github.io/Pasteleria-Don-Monchito/sitemap.xml
